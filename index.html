@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Battle - 坦克大战</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="lobby" class="screen">
+            <div class="lobby-container">
+                <h1 class="game-title">Tank Battle</h1>
+                <h2 class="game-subtitle">坦克大战</h2>
+                
+                <div class="lobby-content">
+                    <div class="room-section">
+                        <div class="room-info">
+                            <h3>房间信息</h3>
+                            <p>房间号: <span id="room-id">--</span></p>
+                            <p>当前人数: <span id="player-count">0</span>/4</p>
+                        </div>
+                        
+                        <div class="room-actions">
+                            <button id="create-room-btn" class="btn btn-primary">创建房间</button>
+                            <div class="join-room">
+                                <input type="text" id="room-input" placeholder="输入房间号">
+                                <button id="join-room-btn" class="btn btn-secondary">加入房间</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="player-section">
+                        <h3>玩家列表</h3>
+                        <div id="player-list" class="player-list">
+                            <div class="player-slot" data-slot="0">
+                                <span class="player-color blue"></span>
+                                <span class="player-name">等待加入...</span>
+                                <span class="player-status"></span>
+                            </div>
+                            <div class="player-slot" data-slot="1">
+                                <span class="player-color red"></span>
+                                <span class="player-name">等待加入...</span>
+                                <span class="player-status"></span>
+                            </div>
+                            <div class="player-slot" data-slot="2">
+                                <span class="player-color yellow"></span>
+                                <span class="player-name">等待加入...</span>
+                                <span class="player-status"></span>
+                            </div>
+                            <div class="player-slot" data-slot="3">
+                                <span class="player-color green"></span>
+                                <span class="player-name">等待加入...</span>
+                                <span class="player-status"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-section">
+                        <h3>选择地图</h3>
+                        <div id="map-list" class="map-list">
+                            <div class="map-option selected" data-map="classic">
+                                <div class="map-thumbnail classic"></div>
+                                <span>经典战场</span>
+                            </div>
+                            <div class="map-option" data-map="maze">
+                                <div class="map-thumbnail maze"></div>
+                                <span>迷宫战场</span>
+                            </div>
+                            <div class="map-option" data-map="open">
+                                <div class="map-thumbnail open"></div>
+                                <span>开阔地带</span>
+                            </div>
+                            <div class="map-option" data-map="factory">
+                                <div class="map-thumbnail factory"></div>
+                                <span>工厂废墟</span>
+                            </div>
+                            <div class="map-option" data-map="snow">
+                                <div class="map-thumbnail snow"></div>
+                                <span>冰雪覆盖</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lobby-actions">
+                        <button id="add-ai-btn" class="btn btn-secondary" style="display:none;">添加AI</button>
+                        <button id="start-game-btn" class="btn btn-success" disabled>开始游戏</button>
+                        <button id="leave-room-btn" class="btn btn-danger" style="display:none;">离开房间</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="game" class="screen" style="display: none;">
+            <div id="game-hud">
+                <div class="hud-left">
+                    <div class="player-lives" id="player-lives"></div>
+                </div>
+                <div class="hud-center">
+                    <div class="game-timer" id="game-timer">05:00</div>
+                </div>
+                <div class="hud-right">
+                    <div class="kill-board" id="kill-board"></div>
+                    <button id="pause-btn" class="btn btn-secondary btn-small">暂停</button>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="game-messages"></div>
+            
+            <div id="pause-menu" class="overlay-menu" style="display: none;">
+                <div class="overlay-content">
+                    <h2>游戏暂停</h2>
+                    <button id="resume-btn" class="btn btn-primary">继续游戏</button>
+                    <button id="quit-btn" class="btn btn-danger">返回主界面</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="result" class="screen" style="display: none;">
+            <div class="result-container">
+                <h1>游戏结束</h1>
+                <div class="result-content">
+                    <div class="result-ranking" id="result-ranking"></div>
+                    <div class="result-stats">
+                        <h3>本局统计</h3>
+                        <div id="result-stats-content"></div>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button id="play-again-btn" class="btn btn-primary">再来一局</button>
+                    <button id="back-lobby-btn" class="btn btn-secondary">返回大厅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/constant.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/tank.js"></script>
+    <script src="js/item.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/network.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "tank-battle",
+  "version": "1.0.0",
+  "description": "Tank Battle - 多人在线坦克对战游戏",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "npx http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "game",
+    "tank",
+    "multiplayer",
+    "canvas"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
